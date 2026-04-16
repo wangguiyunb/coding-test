@@ -1,0 +1,2102 @@
+[
+  {
+    "id": "algo_001",
+    "category": "algo",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "快速排序的平均时间复杂度是多少?",
+    "options": ["O(n)", "O(n log n)", "O(n²)", "O(log n)"],
+    "answer": "B",
+    "explanation": "快速排序平均情况下每次划分将数组分成大致相等的两部分,递归深度为log n,每层处理n个元素,因此平均时间复杂度为O(n log n)。最坏情况下(每次划分极不平衡)为O(n²)。"
+  },
+  {
+    "id": "algo_002",
+    "category": "algo",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "冒泡排序的时间复杂度是多少?",
+    "options": ["O(n)", "O(n log n)", "O(n²)", "O(1)"],
+    "answer": "C",
+    "explanation": "冒泡排序需要比较n-1轮,每轮比较n-i次,总的比较次数约为n²/2,因此时间复杂度为O(n²)。"
+  },
+  {
+    "id": "algo_003",
+    "category": "algo",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "以下哪种排序算法是稳定的?",
+    "options": ["快速排序", "堆排序", "归并排序", "希尔排序"],
+    "answer": "C",
+    "explanation": "归并排序在合并过程中,相等元素的相对顺序保持不变,因此是稳定排序。快速排序和堆排序在排序过程中可能改变相等元素的相对顺序,不稳定。"
+  },
+  {
+    "id": "algo_004",
+    "category": "algo",
+    "type": "judge",
+    "difficulty": "easy",
+    "content": "二分查找要求被查找的数组必须是有序的。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "二分查找通过比较中间元素来缩小查找范围,这要求元素必须按顺序排列才能正确判断目标元素在左半部分还是右半部分。"
+  },
+  {
+    "id": "algo_005",
+    "category": "algo",
+    "type": "judge",
+    "difficulty": "medium",
+    "content": "动态规划算法一定比递归算法效率更高。",
+    "options": ["正确", "错误"],
+    "answer": "B",
+    "explanation": "动态规划通过存储子问题的解避免重复计算,理论上效率更高。但递归实现如果使用备忘录(memoization)也能达到相同效果。此外,某些问题递归解法更直观易理解。"
+  },
+  {
+    "id": "algo_006",
+    "category": "algo",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "解决0/1背包问题应使用哪种算法?",
+    "options": ["贪心算法", "分治算法", "动态规划", "回溯算法"],
+    "answer": "C",
+    "explanation": "0/1背包问题具有最优子结构性质,但贪心算法无法得到最优解(物品不可分割)。动态规划通过状态转移方程dp[i][w] = max(dp[i-1][w], dp[i-1][w-wi] + vi)求解最优解。"
+  },
+  {
+    "id": "algo_007",
+    "category": "algo",
+    "type": "multi",
+    "difficulty": "medium",
+    "content": "以下哪些是分治算法的经典应用?",
+    "options": ["归并排序", "快速排序", "二分查找", "斐波那契数列递归求解", "汉诺塔问题"],
+    "answer": ["A", "B", "C", "E"],
+    "explanation": "归并排序、快速排序、二分查找、汉诺塔都是分治算法的经典应用。斐波那契数列直接递归求解是简单递归,不是分治(没有将问题分解为独立子问题然后合并结果)。"
+  },
+  {
+    "id": "algo_008",
+    "category": "algo",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "哈希表查找的平均时间复杂度是多少?",
+    "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+    "answer": "A",
+    "explanation": "哈希表通过哈希函数直接计算元素位置,理想情况下查找时间为O(1)。但在哈希冲突严重时,可能退化为O(n)。"
+  },
+  {
+    "id": "algo_009",
+    "category": "algo",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "在有向图中检测环应使用什么算法?",
+    "options": ["BFS", "DFS", "拓扑排序", "以上都可以"],
+    "answer": "D",
+    "explanation": "DFS可以通过判断是否有回边来检测环;拓扑排序如果无法完成排序说明有环;BFS也可以通过特殊处理检测环。三种方法都可以。"
+  },
+  {
+    "id": "algo_010",
+    "category": "algo",
+    "type": "judge",
+    "difficulty": "hard",
+    "content": "NP完全问题可以在多项式时间内求解。",
+    "options": ["正确", "错误"],
+    "answer": "B",
+    "explanation": "NP完全问题是NP问题中最难的一类,目前没有已知的多项式时间算法。如果能找到一种NP完全问题的多项式解法,则P=NP,这是计算机科学中最大的未解决问题之一。"
+  },
+  {
+    "id": "algo_011",
+    "category": "algo",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "栈的特点是什么?",
+    "options": ["先进先出", "先进后出", "随机访问", "双向访问"],
+    "answer": "B",
+    "explanation": "栈是后进先出(LIFO)的数据结构,最后入栈的元素最先出栈。像叠盘子,取时从顶部取。队列是先进先出(FIFO)。"
+  },
+  {
+    "id": "algo_012",
+    "category": "algo",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "二叉树的深度优先遍历不包括?",
+    "options": ["前序遍历", "中序遍历", "后序遍历", "层序遍历"],
+    "answer": "D",
+    "explanation": "深度优先遍历:前序(根-左-右)、中序(左-根-右)、后序(左-右-根)。层序遍历是广度优先遍历(BFS),按层级从上到下访问。"
+  },
+  {
+    "id": "algo_013",
+    "category": "algo",
+    "type": "multi",
+    "difficulty": "hard",
+    "content": "解决最短路径问题的算法包括?",
+    "options": ["Dijkstra算法", "Bellman-Ford算法", "Floyd-Warshall算法", "A*算法", "KMP算法"],
+    "answer": ["A", "B", "C", "D"],
+    "explanation": "最短路径算法:Dijkstra(单源无负权)、Bellman-Ford(单源可有负权)、Floyd-Warshall(多源)、A*(启发式优化)。KMP是字符串匹配算法,不是路径算法。"
+  },
+  {
+    "id": "algo_014",
+    "category": "algo",
+    "type": "judge",
+    "difficulty": "easy",
+    "content": "链表插入和删除的时间复杂度是O(1)。",
+    "options": ["正确", "错误"],
+    "answer": "B",
+    "explanation": "链表已知节点位置时插入删除是O(1),但查找指定位置需要从头遍历,是O(n)。数组查找O(1),插入删除需移动元素O(n)。各数据结构适合不同场景。"
+  },
+  {
+    "id": "algo_015",
+    "category": "algo",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "红黑树相比AVL树的优势是?",
+    "options": ["查询更快", "插入删除更快", "占用更少空间", "实现更简单"],
+    "answer": "B",
+    "explanation": "红黑树是弱平衡树(最长路径<=2倍最短),插入删除只需少量旋转(最多3次)。AVL树是强平衡(高度差<=1),插入删除可能需要大量旋转。红黑树更适合频繁修改的场景。"
+  },
+  {
+    "id": "net_001",
+    "category": "network",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "HTTP协议默认使用的端口是?",
+    "options": ["21", "22", "80", "443"],
+    "answer": "C",
+    "explanation": "HTTP协议默认使用80端口。21是FTP端口,22是SSH端口,443是HTTPS端口。"
+  },
+  {
+    "id": "net_002",
+    "category": "network",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "HTTPS相比HTTP增加了什么安全机制?",
+    "options": ["防火墙", "SSL/TLS加密", "身份验证", "数据压缩"],
+    "answer": "B",
+    "explanation": "HTTPS通过SSL/TLS协议在HTTP下添加了加密层,确保数据传输的机密性、完整性和身份验证。"
+  },
+  {
+    "id": "net_003",
+    "category": "network",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "TCP三次握手的主要目的是?",
+    "options": ["建立连接", "确认数据传输", "同步序列号", "以上都是"],
+    "answer": "D",
+    "explanation": "TCP三次握手的主要目的包括:确认双方收发能力正常、同步初始序列号、协商TCP参数、建立可靠的连接通道。"
+  },
+  {
+    "id": "net_004",
+    "category": "network",
+    "type": "judge",
+    "difficulty": "easy",
+    "content": "UDP协议比TCP协议传输效率更高。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "UDP是无连接协议,不需要建立连接和确认,头部开销小(仅8字节),因此传输效率比TCP高。但UDP不保证可靠交付。"
+  },
+  {
+    "id": "net_005",
+    "category": "network",
+    "type": "judge",
+    "difficulty": "medium",
+    "content": "HTTP是无状态协议,服务器不会保存客户端的状态信息。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "HTTP协议本身是无状态的,每个请求都是独立的。服务器默认不保存之前的请求信息。Cookie和Session是为了弥补这个特性而引入的机制。"
+  },
+  {
+    "id": "net_006",
+    "category": "network",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "DNS的主要作用是什么?",
+    "options": ["数据传输", "域名解析", "邮件发送", "文件存储"],
+    "answer": "B",
+    "explanation": "DNS(Domain Name System)的主要作用是将域名解析为IP地址,使用户可以通过域名访问网站,而不需要记住IP地址。"
+  },
+  {
+    "id": "net_007",
+    "category": "network",
+    "type": "multi",
+    "difficulty": "medium",
+    "content": "以下哪些属于OSI七层模型?",
+    "options": ["物理层", "数据链路层", "网络层", "传输层", "会话层", "表示层", "应用层"],
+    "answer": ["A", "B", "C", "D", "E", "F", "G"],
+    "explanation": "OSI七层模型从下到上依次为:物理层、数据链路层、网络层、传输层、会话层、表示层、应用层。TCP/IP模型简化为四层。"
+  },
+  {
+    "id": "net_008",
+    "category": "network",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "SYN Flood攻击属于什么类型的攻击?",
+    "options": ["DDoS攻击", "SQL注入", "XSS攻击", "CSRF攻击"],
+    "answer": "A",
+    "explanation": "SYN Flood是一种典型的DDoS(分布式拒绝服务)攻击。攻击者发送大量伪造的TCP SYN包,使服务器维持大量半开连接,消耗资源导致无法处理正常请求。"
+  },
+  {
+    "id": "net_009",
+    "category": "network",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "WebSocket与HTTP长轮询相比有什么优势?",
+    "options": ["无需建立连接", "双向实时通信", "更安全", "占用更少带宽"],
+    "answer": "B",
+    "explanation": "WebSocket提供全双工通信,服务器可主动推送消息,无需客户端轮询。相比长轮询减少了不必要的请求开销,实现真正的实时双向通信。"
+  },
+  {
+    "id": "net_010",
+    "category": "network",
+    "type": "judge",
+    "difficulty": "hard",
+    "content": "IPv6地址空间比IPv4大得多,基本可以解决地址枯竭问题。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "IPv4地址空间约43亿(2^32),IPv6地址空间约340万亿亿亿亿(2^128),理论上足够为地球上每粒沙子分配一个IP地址,彻底解决地址枯竭问题。"
+  },
+  {
+    "id": "net_011",
+    "category": "network",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "TCP四次挥手中,主动关闭方最后等待的状态是?",
+    "options": ["ESTABLISHED", "FIN_WAIT_1", "FIN_WAIT_2", "TIME_WAIT"],
+    "answer": "D",
+    "explanation": "主动关闭方发送FIN后进入FIN_WAIT_1,收到ACK后进入FIN_WAIT_2,收到对方FIN后发送ACK并进入TIME_WAIT,等待2MSL后关闭。"
+  },
+  {
+    "id": "net_012",
+    "category": "network",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "HTTP状态码302表示什么?",
+    "options": ["请求成功", "永久重定向", "临时重定向", "服务器错误"],
+    "answer": "C",
+    "explanation": "302 Found表示临时重定向,资源暂时位于其他URL。301是永久重定向,200是成功,500是服务器错误。浏览器会自动跟随重定向。"
+  },
+  {
+    "id": "net_013",
+    "category": "network",
+    "type": "multi",
+    "difficulty": "hard",
+    "content": "TCP可靠传输依赖哪些机制?",
+    "options": ["序列号和确认", "超时重传", "流量控制", "拥塞控制", "数据压缩"],
+    "answer": ["A", "B", "C", "D"],
+    "explanation": "TCP可靠传输:序列号确认保证有序完整;超时重传处理丢包;滑动窗口流量控制防止接收方溢出;拥塞控制(慢启动/拥塞避免)防止网络过载。数据压缩不是TCP功能。"
+  },
+  {
+    "id": "net_014",
+    "category": "network",
+    "type": "judge",
+    "difficulty": "medium",
+    "content": "HTTPS证书验证失败时浏览器仍可继续访问网站。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "证书验证失败(过期/域名不匹配/不受信任CA)时浏览器会警告但允许用户选择继续访问。安全意识强的用户应中止,避免中间人攻击风险。"
+  },
+  {
+    "id": "net_015",
+    "category": "network",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "CDN(内容分发网络)的主要作用是?",
+    "options": ["数据加密", "内容缓存加速", "防火墙", "负载均衡"],
+    "answer": "B",
+    "explanation": "CDN将内容缓存到边缘节点,用户就近获取,减少延迟提高速度。CDN也能提供负载均衡、安全防护(WAF/DDoS防护)等附加功能,但核心是内容加速。"
+  },
+  {
+    "id": "os_001",
+    "category": "os",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "进程和线程的主要区别是什么?",
+    "options": ["进程更轻量", "线程是资源分配单位", "进程是调度单位", "线程共享进程资源"],
+    "answer": "D",
+    "explanation": "进程是资源分配的基本单位,线程是调度执行的基本单位。同一进程内的线程共享进程的资源(内存、文件等),但各自有独立的栈和寄存器状态。"
+  },
+  {
+    "id": "os_002",
+    "category": "os",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "死锁产生的四个必要条件不包括?",
+    "options": ["互斥", "占有并等待", "抢占", "循环等待"],
+    "answer": "C",
+    "explanation": "死锁的四个必要条件:互斥、占有并等待、不可抢占、循环等待。如果允许资源抢占,则可以打破死锁。"
+  },
+  {
+    "id": "os_003",
+    "category": "os",
+    "type": "judge",
+    "difficulty": "easy",
+    "content": "虚拟内存允许程序使用的内存空间超过物理内存大小。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "虚拟内存通过分页或分段机制,将部分数据存储在磁盘上,使程序可以使用比物理内存更大的地址空间,提高内存利用率。"
+  },
+  {
+    "id": "os_004",
+    "category": "os",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "页面置换算法LRU的含义是?",
+    "options": ["先进先出", "最近最少使用", "最不经常使用", "随机置换"],
+    "answer": "B",
+    "explanation": "LRU(Least Recently Used)算法置换最近最少使用的页面,基于局部性原理——最近使用过的页面很可能不久后还会使用。"
+  },
+  {
+    "id": "os_005",
+    "category": "os",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "以下哪种进程调度算法可能导致饥饿现象?",
+    "options": ["FCFS", "SJF", "RR", "多级反馈队列"],
+    "answer": "B",
+    "explanation": "SJF(短作业优先)可能导致长作业一直等待短作业执行而得不到调度,产生饥饿。FCFS按顺序执行不会有饥饿,RR轮流执行,多级反馈队列会提升等待久的进程优先级。"
+  },
+  {
+    "id": "os_006",
+    "category": "os",
+    "type": "judge",
+    "difficulty": "medium",
+    "content": "临界区是指访问临界资源的代码段,需要互斥访问。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "临界资源是一次只允许一个进程使用的资源。临界区是访问临界资源的代码段,必须保证互斥访问,通常通过信号量、互斥锁等机制实现。"
+  },
+  {
+    "id": "os_007",
+    "category": "os",
+    "type": "multi",
+    "difficulty": "medium",
+    "content": "以下哪些是进程间通信(IPC)的方式?",
+    "options": ["管道", "消息队列", "共享内存", "信号量", "套接字", "文件锁"],
+    "answer": ["A", "B", "C", "D", "E"],
+    "explanation": "常见的IPC方式:管道(匿名/命名)、消息队列、共享内存、信号量、套接字。文件锁不是标准的IPC机制,主要用于文件访问控制。"
+  },
+  {
+    "id": "os_008",
+    "category": "os",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "用户态切换到内核态的触发方式不包括?",
+    "options": ["系统调用", "中断", "异常", "定时器"],
+    "answer": "D",
+    "explanation": "用户态到内核态的切换方式:系统调用(程序主动请求)、中断(外部设备信号)、异常(非法操作等)。定时器中断会触发切换,但定时器本身不是触发方式。"
+  },
+  {
+    "id": "os_009",
+    "category": "os",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "银行的算法主要用于解决什么问题?",
+    "options": ["进程调度", "死锁避免", "内存分配", "文件管理"],
+    "answer": "B",
+    "explanation": "银行的算法是一种死锁避免算法,在分配资源前判断是否会导致死锁,如果会则拒绝分配,保证系统始终处于安全状态。"
+  },
+  {
+    "id": "os_010",
+    "category": "os",
+    "type": "judge",
+    "difficulty": "hard",
+    "content": "自旋锁适合短时间的临界区等待,因为不会引起线程上下文切换。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "自旋锁让等待线程循环检查锁状态而不睡眠,避免了上下文切换开销。适合短临界区。长等待时浪费CPU时间,应使用互斥锁让线程睡眠。"
+  },
+  {
+    "id": "os_011",
+    "category": "os",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "Linux中查看进程的命令是?",
+    "options": ["ls", "ps", "cat", "pwd"],
+    "answer": "B",
+    "explanation": "ps(process status)命令显示当前进程信息。ls列出文件,cat查看文件内容,pwd显示当前目录。常用ps aux查看所有进程。"
+  },
+  {
+    "id": "os_012",
+    "category": "os",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "Linux文件权限rwx表示什么?",
+    "options": ["读写执行", "只读", "只写", "只执行"],
+    "answer": "A",
+    "explanation": "r(read)读权限,w(write)写权限,x(execute)执行权限。755表示owner有rwx,group和others有rx。chmod修改权限。"
+  },
+  {
+    "id": "os_013",
+    "category": "os",
+    "type": "multi",
+    "difficulty": "hard",
+    "content": "以下哪些是避免死锁的策略?",
+    "options": ["预防死锁(破坏必要条件)", "避免死锁(银行家算法)", "检测和恢复", "忽略死锁", "增加进程数"],
+    "answer": ["A", "B", "C", "D"],
+    "explanation": "死锁处理策略:预防(破坏4个必要条件)、避免(银行家算法动态判断)、检测恢复(定期检测并解除)、忽略(大多数操作系统采用,重启恢复)。增加进程数不会避免死锁。"
+  },
+  {
+    "id": "os_014",
+    "category": "os",
+    "type": "judge",
+    "difficulty": "medium",
+    "content": "多线程程序一定比单线程程序运行效率更高。",
+    "options": ["正确", "错误"],
+    "answer": "B",
+    "explanation": "多线程不一定更快:线程创建/切换有开销,线程间同步(锁)可能串行化执行,竞态条件导致性能下降。IO密集型任务适合多线程,CPU密集型需权衡核心数。"
+  },
+  {
+    "id": "os_015",
+    "category": "os",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "Linux的epoll相比select/poll的优势是?",
+    "options": ["更安全", "不需要轮询", "支持更多连接", "更简单"],
+    "answer": "C",
+    "explanation": "epoll支持百万级连接,通过事件驱动只返回活跃连接,效率O(活跃数)。select/poll每次需遍历所有连接,效率O(总数),连接数有限(select 1024)。"
+  },
+  {
+    "id": "db_001",
+    "category": "database",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "SQL中用于删除表的命令是?",
+    "options": ["DELETE", "DROP", "TRUNCATE", "REMOVE"],
+    "answer": "B",
+    "explanation": "DROP TABLE删除整个表结构和数据;DELETE删除表中的数据但保留表结构;TRUNCATE快速清空表数据但保留结构。"
+  },
+  {
+    "id": "db_002",
+    "category": "database",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "数据库事务的ACID特性中,I代表什么?",
+    "options": ["原子性", "一致性", "隔离性", "持久性"],
+    "answer": "C",
+    "explanation": "ACID:Atomicity(原子性)、Consistency(一致性)、Isolation(隔离性)、Durability(持久性)。隔离性确保并发事务互不干扰。"
+  },
+  {
+    "id": "db_003",
+    "category": "database",
+    "type": "judge",
+    "difficulty": "easy",
+    "content": "索引可以提高查询速度,但会降低插入和更新的速度。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "索引需要额外的存储空间和维护成本。插入、更新、删除数据时需要同步更新索引,因此会降低写操作速度。查询时索引可以快速定位数据。"
+  },
+  {
+    "id": "db_004",
+    "category": "database",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "以下哪种隔离级别可以防止幻读?",
+    "options": ["读未提交", "读已提交", "可重复读", "串行化"],
+    "answer": "D",
+    "explanation": "串行化(Serializable)级别完全隔离事务,可以防止脏读、不可重复读、幻读所有问题。可重复读能防止脏读和不可重复读,InnoDB通过MVCC部分防止幻读。"
+  },
+  {
+    "id": "db_005",
+    "category": "database",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "Redis属于什么类型的数据库?",
+    "options": ["关系型", "文档型", "键值型", "图型"],
+    "answer": "C",
+    "explanation": "Redis是内存键值数据库,支持多种数据结构(字符串、哈希、列表、集合、有序集合等)。常用于缓存、会话存储、消息队列等场景。"
+  },
+  {
+    "id": "db_006",
+    "category": "database",
+    "type": "judge",
+    "difficulty": "medium",
+    "content": "MySQL的InnoDB引擎支持行级锁,而MyISAM只支持表级锁。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "InnoDB支持行级锁,适合高并发OLTP场景;MyISAM只支持表级锁,读操作性能好但写操作并发受限。InnoDB还支持事务和外键,MyISAM不支持。"
+  },
+  {
+    "id": "db_007",
+    "category": "database",
+    "type": "multi",
+    "difficulty": "medium",
+    "content": "以下哪些是SQL聚合函数?",
+    "options": ["COUNT", "SUM", "AVG", "MAX", "MIN", "GROUP BY"],
+    "answer": ["A", "B", "C", "D", "E"],
+    "explanation": "COUNT、SUM、AVG、MAX、MIN是聚合函数,用于计算汇总值。GROUP BY是分组语句,不是聚合函数。"
+  },
+  {
+    "id": "db_008",
+    "category": "database",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "数据库的MVCC主要用于解决什么问题?",
+    "options": ["数据备份", "并发控制", "数据恢复", "数据压缩"],
+    "answer": "B",
+    "explanation": "MVCC(多版本并发控制)通过保存数据的历史版本,让读操作访问旧版本而不用等待写操作释放锁,实现读写不互斥,提高并发性能。"
+  },
+  {
+    "id": "db_009",
+    "category": "database",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "B+树索引相比B树索引的优势是?",
+    "options": ["查询更快", "更节省空间", "更适合范围查询", "插入更快"],
+    "answer": "C",
+    "explanation": "B+树所有数据都在叶子节点并形成有序链表,非常适合范围查询。B树数据分布在各层节点,范围查询需要多次回溯。B+树非叶子节点只存指针,一层能存更多节点,树更矮。"
+  },
+  {
+    "id": "db_010",
+    "category": "database",
+    "type": "judge",
+    "difficulty": "hard",
+    "content": "分库分表后,跨库JOIN操作变得复杂,通常建议在应用层处理关联。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "分库分表后数据分散在不同节点,跨库JOIN性能差且难以实现。通常在应用层先分别查询再内存合并,或使用全局表、冗余数据等策略解决关联问题。"
+  },
+  {
+    "id": "db_011",
+    "category": "database",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "SQL中用于条件筛选的关键字是?",
+    "options": ["GROUP BY", "ORDER BY", "WHERE", "HAVING"],
+    "answer": "C",
+    "explanation": "WHERE用于行级条件筛选,在GROUP BY之前。HAVING用于组级条件筛选,在GROUP BY之后。ORDER BY排序,GROUP BY分组。"
+  },
+  {
+    "id": "db_012",
+    "category": "database",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "以下哪种连接会返回左表所有记录?",
+    "options": ["INNER JOIN", "LEFT JOIN", "RIGHT JOIN", "FULL JOIN"],
+    "answer": "B",
+    "explanation": "LEFT JOIN(左连接)返回左表所有记录,右表无匹配则为NULL。INNER JOIN只返回匹配记录,RIGHT JOIN返回右表所有,FULL JOIN返回双方所有。"
+  },
+  {
+    "id": "db_013",
+    "category": "database",
+    "type": "multi",
+    "difficulty": "hard",
+    "content": "数据库优化可以从哪些方面入手?",
+    "options": ["SQL语句优化", "索引优化", "表结构优化", "缓存优化", "硬件升级", "减少数据库连接"],
+    "answer": ["A", "B", "C", "D", "E"],
+    "explanation": "数据库优化:SQL(避免全表扫描)、索引(合适索引)、表结构(分区/分表)、缓存(Redis等)、硬件(SSD/内存)。减少连接不是优化,连接池是优化。"
+  },
+  {
+    "id": "db_014",
+    "category": "database",
+    "type": "judge",
+    "difficulty": "medium",
+    "content": "数据库索引越多越好,可以覆盖所有查询场景。",
+    "options": ["正确", "错误"],
+    "answer": "B",
+    "explanation": "索引不是越多越好:占用存储空间,降低写操作性能(需同步更新),维护成本高。应根据查询频率和重要度建立合适索引,定期清理无效索引。"
+  },
+  {
+    "id": "db_015",
+    "category": "database",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "MySQL的Explain命令中,type=ALL表示?",
+    "options": ["使用索引", "全表扫描", "使用主键", "使用唯一索引"],
+    "answer": "B",
+    "explanation": "Explain的type字段表示访问类型:ALL(全表扫描最差)、index(索引扫描)、range(范围)、ref(非唯一索引)、const(常量/主键)。优化目标是避免ALL。"
+  },
+  {
+    "id": "fe_001",
+    "category": "frontend",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "HTML5中用于播放视频的标签是?",
+    "options": ["<media>", "<video>", "<movie>", "<play>"],
+    "answer": "B",
+    "explanation": "<video>是HTML5新增的视频标签,支持多种视频格式,可设置controls、autoplay等属性。不再依赖Flash等插件。"
+  },
+  {
+    "id": "fe_002",
+    "category": "frontend",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "CSS中flex布局的主轴默认方向是?",
+    "options": ["从上到下", "从下到上", "从左到右", "从右到左"],
+    "answer": "C",
+    "explanation": "flex布局默认主轴方向(main axis)是从左到右(row),可以通过flex-direction属性修改为column(从上到下)或row-reverse/column-reverse。"
+  },
+  {
+    "id": "fe_003",
+    "category": "frontend",
+    "type": "judge",
+    "difficulty": "easy",
+    "content": "JavaScript中的null和undefined是相同的数据类型。",
+    "options": ["正确", "错误"],
+    "answer": "B",
+    "explanation": "null是表示'空值'的特殊值,typeof null返回'object'(历史bug)。undefined表示'未定义',typeof undefined返回'undefined'。两者含义不同。"
+  },
+  {
+    "id": "fe_004",
+    "category": "frontend",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "Vue的生命周期中,created钩子函数执行时机是?",
+    "options": ["DOM挂载前", "DOM挂载后", "实例创建后", "实例销毁后"],
+    "answer": "C",
+    "explanation": "created钩子在Vue实例创建完成后调用,data、methods已初始化,但DOM还未挂载($el不存在)。适合进行数据初始化、API请求等操作。"
+  },
+  {
+    "id": "fe_005",
+    "category": "frontend",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "React中用于管理组件状态的Hook是?",
+    "options": ["useEffect", "useState", "useContext", "useRef"],
+    "answer": "B",
+    "explanation": "useState是React的状态管理Hook,返回状态值和更新函数。useEffect处理副作用,useContext获取上下文,useRef获取DOM引用或保存可变值。"
+  },
+  {
+    "id": "fe_006",
+    "category": "frontend",
+    "type": "judge",
+    "difficulty": "medium",
+    "content": "浏览器的同源策略限制跨域请求,但不会限制CSS和图片资源的加载。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "同源策略主要限制JavaScript的跨域请求(AJAX/Fetch)。CSS、图片、脚本标签<link><img><script>的src加载不受限制,这也是JSONP跨域的基础。"
+  },
+  {
+    "id": "fe_007",
+    "category": "frontend",
+    "type": "multi",
+    "difficulty": "medium",
+    "content": "以下哪些是减少页面加载时间的方法?",
+    "options": ["压缩CSS/JS文件", "使用CDN", "图片懒加载", "减少HTTP请求", "使用浏览器缓存", "增加DOM元素数量"],
+    "answer": ["A", "B", "C", "D", "E"],
+    "explanation": "压缩文件减小体积,CDN加速资源获取,懒加载延迟非关键资源,减少请求降低网络开销,浏览器缓存复用资源。增加DOM元素会增加渲染负担,不是优化方法。"
+  },
+  {
+    "id": "fe_008",
+    "category": "frontend",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "以下哪种方式可以解决跨域问题?",
+    "options": ["修改DNS", "CORS配置", "增加带宽", "使用HTTP"],
+    "answer": "B",
+    "explanation": "CORS(Cross-Origin Resource Sharing)是标准的跨域解决方案,服务器设置Access-Control-Allow-Origin等响应头允许跨域请求。其他方法如代理、JSONP也可解决。"
+  },
+  {
+    "id": "fe_009",
+    "category": "frontend",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "Virtual DOM的主要优势是?",
+    "options": ["直接操作真实DOM", "批量更新减少DOM操作", "增加代码复杂度", "降低开发效率"],
+    "answer": "B",
+    "explanation": "Virtual DOM在内存中计算差异,批量更新真实DOM,避免频繁直接操作DOM的性能开销。React/Vue等框架通过Virtual DOM实现高效的DOM更新。"
+  },
+  {
+    "id": "fe_010",
+    "category": "frontend",
+    "type": "judge",
+    "difficulty": "hard",
+    "content": "Service Worker可以实现离线缓存,使网页在离线状态下也能访问。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "Service Worker是运行在浏览器后台的脚本,可以拦截网络请求并缓存资源,实现离线访问(PWA核心技术)。需要HTTPS环境。"
+  },
+  {
+    "id": "fe_011",
+    "category": "frontend",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "JavaScript中判断类型的方法typeof无法区分?",
+    "options": ["string和number", "object和array", "null和undefined", "boolean和function"],
+    "answer": "B",
+    "explanation": "typeof对数组和对象都返回'object',无法区分(null也返回'object',历史bug)。区分数组需用Array.isArray()或Object.prototype.toString.call()。"
+  },
+  {
+    "id": "fe_012",
+    "category": "frontend",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "Promise.all的特点是什么?",
+    "options": ["所有Promise都成功才成功", "一个成功就成功", "一个失败就失败", "全部失败才失败"],
+    "answer": "C",
+    "explanation": "Promise.all并行执行多个Promise,所有都成功才返回结果数组;任何一个失败立即返回该失败Promise。Promise.race是第一个完成的结果。"
+  },
+  {
+    "id": "fe_013",
+    "category": "frontend",
+    "type": "multi",
+    "difficulty": "hard",
+    "content": "前端性能监控指标包括?",
+    "options": ["FP(首次绘制)", "FCP(首次内容绘制)", "LCP(最大内容绘制)", "CLS(累积布局偏移)", "FID(首次输入延迟)", "FPS(帧率)"],
+    "answer": ["A", "B", "C", "D", "E", "F"],
+    "explanation": "前端性能指标:FP/FCP首次绘制、LCP主要内容加载、CLS布局稳定性、FID交互响应性(现INP)都是Core Web Vitals指标。FPS监控动画性能。"
+  },
+  {
+    "id": "fe_014",
+    "category": "frontend",
+    "type": "judge",
+    "difficulty": "medium",
+    "content": "前端框架(Vue/React)一定会比原生DOM操作性能更好。",
+    "options": ["正确", "错误"],
+    "answer": "B",
+    "explanation": "框架的Virtual DOM有计算开销,简单场景可能不如直接操作DOM。但框架优化了批量更新、减少真实DOM操作,复杂应用整体性能通常更好,且提高开发效率。"
+  },
+  {
+    "id": "fe_015",
+    "category": "frontend",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "Webpack相比Vite的优势是?",
+    "options": ["启动更快", "生态成熟稳定", "配置简单", "支持更多格式"],
+    "answer": "B",
+    "explanation": "Webpack生态成熟,插件loader丰富,支持各种场景和格式,经过多年优化稳定可靠。Vite启动更快(开发服务器),但生产仍用Rollup打包,生态相对年轻。"
+  },
+  {
+    "id": "be_001",
+    "category": "backend",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "RESTful API中,PUT方法通常用于?",
+    "options": ["创建资源", "读取资源", "更新资源", "删除资源"],
+    "answer": "C",
+    "explanation": "RESTful规范:GET读取、POST创建、PUT更新完整资源、PATCH部分更新、DELETE删除。PUT是幂等的,多次执行结果相同。"
+  },
+  {
+    "id": "be_002",
+    "category": "backend",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "JWT(JSON Web Token)主要用于?",
+    "options": ["数据加密", "身份认证", "文件存储", "消息队列"],
+    "answer": "B",
+    "explanation": "JWT是一种无状态的身份认证方案,将用户信息编码在token中,服务器验证签名而不需存储session。适合分布式系统和微服务架构。"
+  },
+  {
+    "id": "be_003",
+    "category": "backend",
+    "type": "judge",
+    "difficulty": "easy",
+    "content": "微服务架构中,每个服务应该独立部署,可以有自己的数据库。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "微服务核心原则:服务独立部署、独立数据库、独立技术栈。每个服务专注单一业务,通过API通信,避免单体架构的耦合问题。"
+  },
+  {
+    "id": "be_004",
+    "category": "backend",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "以下哪个不是常见的设计模式?",
+    "options": ["单例模式", "观察者模式", "流水线模式", "工厂模式"],
+    "answer": "C",
+    "explanation": "单例、观察者、工厂都是经典设计模式。流水线不是GOF23种设计模式之一,但确实是一种常见的架构模式(如责任链、管道-过滤器)。"
+  },
+  {
+    "id": "be_005",
+    "category": "backend",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "消息队列的主要作用不包括?",
+    "options": ["解耦", "异步处理", "流量削峰", "数据加密"],
+    "answer": "D",
+    "explanation": "消息队列核心作用:解耦(生产消费分离)、异步(提高响应速度)、削峰(缓冲高峰流量)。数据加密不是消息队列的功能,应由应用层处理。"
+  },
+  {
+    "id": "be_006",
+    "category": "backend",
+    "type": "judge",
+    "difficulty": "medium",
+    "content": "CAP理论指出分布式系统无法同时满足一致性、可用性和分区容错性。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "CAP理论:在存在网络分区(P)的情况下,必须在一致性(C)和可用性(A)之间选择。实际分布式系统通常选择AP(如Cassandra)或CP(如HBase)。"
+  },
+  {
+    "id": "be_007",
+    "category": "backend",
+    "type": "multi",
+    "difficulty": "medium",
+    "content": "以下哪些是常见的缓存策略?",
+    "options": ["Cache Aside", "Read Through", "Write Through", "Write Behind", "直接写数据库"],
+    "answer": ["A", "B", "C", "D"],
+    "explanation": "常见缓存策略:Cache Aside(应用层管理缓存)、Read Through(缓存自动读)、Write Through(同步写缓存和DB)、Write Behind(异步写DB)。直接写数据库不是缓存策略。"
+  },
+  {
+    "id": "be_008",
+    "category": "backend",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "在分布式系统中实现分布式锁,通常使用?",
+    "options": ["内存锁", "Redis/ZooKeeper", "数据库事务", "文件锁"],
+    "answer": "B",
+    "explanation": "分布式锁需要跨进程、跨节点,内存锁和文件锁无法实现。Redis的SET NX或Redlock算法、ZooKeeper的临时节点是常见分布式锁方案。"
+  },
+  {
+    "id": "be_009",
+    "category": "backend",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "服务降级的主要目的是?",
+    "options": ["提高系统性能", "保护核心服务可用性", "减少开发成本", "提高代码质量"],
+    "answer": "B",
+    "explanation": "服务降级在高负载或故障时,关闭或限制非核心功能,保证核心服务正常运行。如电商大促时关闭评论功能保证下单可用。"
+  },
+  {
+    "id": "be_010",
+    "category": "backend",
+    "type": "judge",
+    "difficulty": "hard",
+    "content": "分布式事务的两阶段提交(2PC)能保证强一致性,但性能开销较大。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "2PC通过Prepare和Commit两阶段协调各节点,保证强一致性。但需要锁资源等待协调,性能开销大,可能阻塞。实际常使用柔性事务(TCC/Saga)平衡一致性和性能。"
+  },
+  {
+    "id": "be_011",
+    "category": "backend",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "HTTP请求中Content-Type的作用是?",
+    "options": ["指定响应格式", "指定请求体格式", "指定URL格式", "指定协议版本"],
+    "answer": "B",
+    "explanation": "Content-Type指定请求体的数据格式,如application/json(JSON数据)、application/x-www-form-urlencoded(表单)、multipart/form-data(文件上传)。"
+  },
+  {
+    "id": "be_012",
+    "category": "backend",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "RPC和RESTful API的主要区别是?",
+    "options": ["性能不同", "协议不同", "调用方式不同", "安全不同"],
+    "answer": "C",
+    "explanation": "RPC像调用本地函数一样调用远程服务(强耦合),RESTful通过HTTP动词操作资源(松耦合)。RPC性能通常更好,RESTful更通用、跨平台。"
+  },
+  {
+    "id": "be_013",
+    "category": "backend",
+    "type": "multi",
+    "difficulty": "hard",
+    "content": "高并发系统设计考虑的方面包括?",
+    "options": ["负载均衡", "缓存策略", "数据库读写分离", "异步处理", "限流熔断", "单一服务器架构"],
+    "answer": ["A", "B", "C", "D", "E"],
+    "explanation": "高并发设计:负载均衡(Nginx/网关)、缓存(多级缓存)、读写分离(主从)、异步(消息队列)、限流熔断(保护系统)。单一服务器无法支撑高并发。"
+  },
+  {
+    "id": "be_014",
+    "category": "backend",
+    "type": "judge",
+    "difficulty": "medium",
+    "content": "所有接口都应该设计成RESTful风格。",
+    "options": ["正确", "错误"],
+    "answer": "B",
+    "explanation": "RESTful适合资源型接口,但某些场景不适合:复杂查询(参数多)、批量操作、事务型操作。RPC风格更适合内部服务调用。应根据场景选择合适的API风格。"
+  },
+  {
+    "id": "be_015",
+    "category": "backend",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "Kafka相比RabbitMQ的主要优势是?",
+    "options": ["延迟更低", "吞吐量更高", "配置更简单", "协议更标准"],
+    "answer": "B",
+    "explanation": "Kafka设计目标是高吞吐量(百万级TPS),适合大数据、日志收集。RabbitMQ延迟更低、功能丰富(路由/死信),适合传统消息场景。两者适用场景不同。"
+  },
+  {
+    "id": "lang_001",
+    "category": "language",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "Python中用于定义函数的关键字是?",
+    "options": ["function", "def", "fn", "func"],
+    "answer": "B",
+    "explanation": "Python使用def关键字定义函数。function、fn、func都不是Python的关键字。函数定义格式: def function_name(params): ..."
+  },
+  {
+    "id": "lang_002",
+    "category": "language",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "Java中int类型占用多少字节?",
+    "options": ["1字节", "2字节", "4字节", "8字节"],
+    "answer": "C",
+    "explanation": "Java中int是32位整数,占用4字节。byte占1字节,short占2字节,long占8字节。Java规范明确了各基本类型的字节数。"
+  },
+  {
+    "id": "lang_003",
+    "category": "language",
+    "type": "judge",
+    "difficulty": "easy",
+    "content": "Go语言的goroutine是轻量级线程,由Go运行时管理。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "goroutine是Go的并发执行单元,初始栈仅2KB(可动态增长),由Go运行时调度而非操作系统,创建成本远低于系统线程,可轻松创建数万个。"
+  },
+  {
+    "id": "lang_004",
+    "category": "language",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "Java的垃圾回收主要回收什么?",
+    "options": ["栈内存", "堆内存", "方法区", "程序计数器"],
+    "answer": "B",
+    "explanation": "Java垃圾回收主要回收堆内存中的对象。栈内存随线程自动释放,方法区存储类信息,程序计数器是线程私有的,都不需要GC。"
+  },
+  {
+    "id": "lang_005",
+    "category": "language",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "Python中的列表和元组的主要区别是?",
+    "options": ["列表不可变", "元组不可变", "列表更快", "元组更灵活"],
+    "answer": "B",
+    "explanation": "元组(tuple)是不可变序列,创建后不能修改元素;列表(list)是可变序列,可以增删改元素。元组适合存储不变数据,列表适合需要修改的数据。"
+  },
+  {
+    "id": "lang_006",
+    "category": "language",
+    "type": "judge",
+    "difficulty": "medium",
+    "content": "JavaScript是弱类型语言,变量类型可以在运行时改变。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "JavaScript是动态弱类型语言,变量没有固定类型,可以存储任意类型值并在运行时改变。let x = 1; x = 'hello' 是合法的。TypeScript增加了静态类型。"
+  },
+  {
+    "id": "lang_007",
+    "category": "language",
+    "type": "multi",
+    "difficulty": "medium",
+    "content": "以下哪些是Java的访问修饰符?",
+    "options": ["public", "private", "protected", "default", "internal", "final"],
+    "answer": ["A", "B", "C", "D"],
+    "explanation": "Java的访问修饰符:public(公开)、private(私有)、protected(保护)、default(默认/包访问,无修饰符)。internal是C#的修饰符,final是常量修饰符不是访问修饰符。"
+  },
+  {
+    "id": "lang_008",
+    "category": "language",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "Python装饰器的本质是什么?",
+    "options": ["类继承", "函数闭包", "语法糖", "元类"],
+    "answer": "C",
+    "explanation": "装饰器@decorator是Python的语法糖,本质是将被装饰函数作为参数传递给装饰器函数。它基于闭包实现,可以修改或增强函数行为。"
+  },
+  {
+    "id": "lang_009",
+    "category": "language",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "Go语言实现并发安全通常使用什么机制?",
+    "options": ["锁和条件变量", "Channel通信", "原子操作", "以上都可以"],
+    "answer": "D",
+    "explanation": "Go支持多种并发安全机制:sync包的Mutex/RWMutex锁和Cond条件变量;Channel通过通信共享内存(推荐);sync/atomic包的原子操作。根据场景选择。"
+  },
+  {
+    "id": "lang_010",
+    "category": "language",
+    "type": "judge",
+    "difficulty": "hard",
+    "content": "Java的volatile关键字能保证原子性。",
+    "options": ["正确", "错误"],
+    "answer": "B",
+    "explanation": "volatile保证可见性(修改立即同步到主内存)和禁止指令重排序,但不保证原子性。如volatile int i; i++操作不是原子(读-改-写三步)。需要配合Atomic类或锁保证原子性。"
+  },
+  {
+    "id": "lang_011",
+    "category": "language",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "C++中引用和指针的主要区别是?",
+    "options": ["引用必须初始化", "指针必须初始化", "引用可重新绑定", "指针不可重新绑定"],
+    "answer": "A",
+    "explanation": "引用必须在声明时初始化,之后不可重新绑定(始终指向同一对象);指针可以不初始化,可以重新赋值指向其他对象。引用更安全但不如指针灵活。"
+  },
+  {
+    "id": "lang_012",
+    "category": "language",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "Java中接口和抽象类的区别,接口不能?",
+    "options": ["定义方法", "定义常量", "定义构造方法", "被实现"],
+    "answer": "C",
+    "explanation": "接口不能定义构造方法(不能实例化),不能有实例字段(可以有常量)。抽象类可以有构造方法、字段、抽象方法和具体方法。Java 8后接口可以有default方法。"
+  },
+  {
+    "id": "lang_013",
+    "category": "language",
+    "type": "multi",
+    "difficulty": "hard",
+    "content": "Java内存模型中,线程私有区域包括?",
+    "options": ["程序计数器", "虚拟机栈", "本地方法栈", "堆", "方法区"],
+    "answer": ["A", "B", "C"],
+    "explanation": "线程私有:程序计数器(当前指令位置)、虚拟机栈(方法调用栈帧)、本地方法栈(Native方法)。堆和方法区是线程共享区域,存储对象和类信息。"
+  },
+  {
+    "id": "lang_014",
+    "category": "language",
+    "type": "judge",
+    "difficulty": "medium",
+    "content": "Python的GIL(Global Interpreter Lock)导致Python程序无法利用多核CPU。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "GIL让Python同一时刻只有一个线程执行Python字节码,多线程无法并行利用多核。CPU密集型任务可用多进程绕过,IO密集型任务影响小。其他实现如Jython无GIL。"
+  },
+  {
+    "id": "lang_015",
+    "category": "language",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "Rust语言相比C++的主要创新是?",
+    "options": ["语法更简单", "内存安全无GC", "性能更高", "编译更快"],
+    "answer": "B",
+    "explanation": "Rust通过所有权/借用/生命周期系统,在编译时保证内存安全,无需GC和手动释放,性能与C++相当。这是Rust核心创新,解决内存安全与性能的矛盾。"
+  },
+  {
+    "id": "algo_016",
+    "category": "algo",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "队列的特点是什么?",
+    "options": ["先进先出", "先进后出", "随机访问", "双向访问"],
+    "answer": "A",
+    "explanation": "队列是先进先出(FIFO)的数据结构,像排队买票,先来的人先服务。栈是后进先出(LIFO)。"
+  },
+  {
+    "id": "algo_017",
+    "category": "algo",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "数组的插入操作时间复杂度是?",
+    "options": ["O(1)", "O(n)", "O(log n)", "O(n²)"],
+    "answer": "B",
+    "explanation": "数组在末尾插入是O(1),但在中间插入需要移动后面的元素,时间复杂度为O(n)。链表已知位置插入是O(1)。"
+  },
+  {
+    "id": "algo_018",
+    "category": "algo",
+    "type": "judge",
+    "difficulty": "easy",
+    "content": "链表不支持随机访问,必须从头遍历查找元素。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "链表节点分散存储,没有索引映射,访问第k个元素需要从头遍历k次。数组通过下标直接访问O(1),链表访问O(n)。"
+  },
+  {
+    "id": "algo_019",
+    "category": "algo",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "堆排序是基于什么数据结构?",
+    "options": ["栈", "队列", "二叉堆", "链表"],
+    "answer": "C",
+    "explanation": "堆排序使用二叉堆(通常是最大堆),根节点是最大元素。排序时交换根与末尾,重新调整堆,重复n次。时间复杂度O(n log n)。"
+  },
+  {
+    "id": "algo_020",
+    "category": "algo",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "图的深度优先搜索(DFS)通常使用什么数据结构?",
+    "options": ["队列", "栈", "哈希表", "堆"],
+    "answer": "B",
+    "explanation": "DFS使用栈(或递归调用栈)记录访问路径,后访问的先探索。BFS使用队列,先访问的先探索。"
+  },
+  {
+    "id": "algo_021",
+    "category": "algo",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "图的广度优先搜索(BFS)通常使用什么数据结构?",
+    "options": ["队列", "栈", "哈希表", "堆"],
+    "answer": "A",
+    "explanation": "BFS使用队列实现,按距离远近逐层访问节点。DFS使用栈,深入探索后回溯。"
+  },
+  {
+    "id": "algo_022",
+    "category": "algo",
+    "type": "judge",
+    "difficulty": "medium",
+    "content": "二叉搜索树的中序遍历结果是有序序列。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "BST左子树值小于根,右子树值大于根。中序遍历顺序:左-根-右,恰好按升序输出所有值。这是BST的重要性质。"
+  },
+  {
+    "id": "algo_023",
+    "category": "algo",
+    "type": "multi",
+    "difficulty": "medium",
+    "content": "以下哪些是线性数据结构?",
+    "options": ["数组", "链表", "栈", "队列", "树", "图"],
+    "answer": ["A", "B", "C", "D"],
+    "explanation": "线性数据结构元素按顺序排列:数组、链表、栈、队列。树和图是非线性结构,元素有层次或网络关系。"
+  },
+  {
+    "id": "algo_024",
+    "category": "algo",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "平衡二叉树(AVL)的最大高度差是多少?",
+    "options": ["0", "1", "任意", "不超过log n"],
+    "answer": "B",
+    "explanation": "AVL树严格要求左右子树高度差不超过1。红黑树是弱平衡,高度差最多2倍。AVL查找更快但插入删除需要更多旋转。"
+  },
+  {
+    "id": "algo_025",
+    "category": "algo",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "B树和B+树的主要区别是?",
+    "options": ["B树更快", "B+树数据全在叶子节点", "B树不支持范围查询", "B+树占更多空间"],
+    "answer": "B",
+    "explanation": "B+树所有数据存储在叶子节点并形成有序链表,非常适合范围查询。B树数据在各层节点,范围查询需要多次回溯。数据库索引常用B+树。"
+  },
+  {
+    "id": "algo_026",
+    "category": "algo",
+    "type": "judge",
+    "difficulty": "hard",
+    "content": "贪心算法一定能得到最优解。",
+    "options": ["正确", "错误"],
+    "answer": "B",
+    "explanation": "贪心算法每步选局部最优,但不保证全局最优。如背包问题贪心无法得到最优解。只对具有贪心选择性质的问题有效,如活动选择、哈夫曼编码。"
+  },
+  {
+    "id": "algo_027",
+    "category": "algo",
+    "type": "multi",
+    "difficulty": "hard",
+    "content": "以下哪些算法的时间复杂度是O(n log n)?",
+    "options": ["归并排序", "快速排序(平均)", "堆排序", "冒泡排序", "插入排序"],
+    "answer": ["A", "B", "C"],
+    "explanation": "归并排序、快速排序(平均)、堆排序都是O(n log n)。冒泡排序、插入排序是O(n²)。快速排序最坏O(n²)。"
+  },
+  {
+    "id": "algo_028",
+    "category": "algo",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "递归算法必须有终止条件,否则会无限递归。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "递归必须有基准情况(base case)作为终止条件,否则无限调用自身直到栈溢出。设计递归要明确何时停止递归。"
+  },
+  {
+    "id": "algo_029",
+    "category": "algo",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "跳表(Skip List)主要用于优化什么?",
+    "options": ["插入速度", "查找速度", "删除速度", "空间占用"],
+    "answer": "B",
+    "explanation": "跳表通过多级索引将链表查找从O(n)优化到O(log n),类似二分查找。Redis的ZSET使用跳表实现有序集合。"
+  },
+  {
+    "id": "algo_030",
+    "category": "algo",
+    "type": "judge",
+    "difficulty": "hard",
+    "content": "动态规划的核心思想是把原问题分解为相互独立的子问题。",
+    "options": ["正确", "错误"],
+    "answer": "B",
+    "explanation": "动态规划的子问题不是独立的,而是重叠的,所以才需要存储子问题的解避免重复计算。分治算法的子问题才是独立的。这是两者的关键区别。"
+  },
+  {
+    "id": "net_016",
+    "category": "network",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "FTP协议默认使用的端口是?",
+    "options": ["20和21", "22和23", "80和81", "110和25"],
+    "answer": "A",
+    "explanation": "FTP使用两个端口:21用于控制连接(命令),20用于数据连接(文件传输)。主动模式和被动模式端口使用略有不同。"
+  },
+  {
+    "id": "net_017",
+    "category": "network",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "电子邮件发送使用的协议是?",
+    "options": ["POP3", "IMAP", "SMTP", "HTTP"],
+    "answer": "C",
+    "explanation": "SMTP(Simple Mail Transfer Protocol)用于发送邮件。POP3和IMAP用于接收邮件。HTTP是网页协议。"
+  },
+  {
+    "id": "net_018",
+    "category": "network",
+    "type": "judge",
+    "difficulty": "easy",
+    "content": "TCP是面向连接的协议,UDP是无连接协议。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "TCP三次握手建立连接,四次挥手断开连接,保证可靠传输。UDP无连接,直接发送数据包,不保证送达,效率更高。"
+  },
+  {
+    "id": "net_019",
+    "category": "network",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "HTTP/2相比HTTP/1.1的主要改进是?",
+    "options": ["加密传输", "多路复用", "更大的包", "新的状态码"],
+    "answer": "B",
+    "explanation": "HTTP/2支持多路复用,一个连接并行多个请求,解决HTTP/1.1的队头阻塞问题。还支持头部压缩、服务器推送等特性。"
+  },
+  {
+    "id": "net_020",
+    "category": "network",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "HTTP请求方法POST和PUT的主要区别是?",
+    "options": ["POST创建,PUT更新", "POST更新,PUT创建", "两者相同", "POST更安全"],
+    "answer": "A",
+    "explanation": "RESTful规范:POST用于创建资源(非幂等),PUT用于更新资源(幂等)。多次相同PUT请求结果相同,多次POST可能创建多个资源。"
+  },
+  {
+    "id": "net_021",
+    "category": "network",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "Cookie和Session的主要区别是?",
+    "options": ["Cookie存服务器,Session存客户端", "Cookie存客户端,Session存服务器", "两者相同", "Session更安全"],
+    "answer": "B",
+    "explanation": "Cookie存储在客户端浏览器,Session存储在服务器。Session通过Cookie中的SessionID关联用户。Session更安全(数据不暴露),但占用服务器资源。"
+  },
+  {
+    "id": "net_022",
+    "category": "network",
+    "type": "judge",
+    "difficulty": "medium",
+    "content": "HTTP状态码404表示服务器内部错误。",
+    "options": ["正确", "错误"],
+    "answer": "B",
+    "explanation": "404表示请求的资源不存在(Not Found)。500才是服务器内部错误。200成功,301/302重定向,401未授权,403禁止访问。"
+  },
+  {
+    "id": "net_023",
+    "category": "network",
+    "type": "multi",
+    "difficulty": "medium",
+    "content": "以下哪些是HTTP请求方法?",
+    "options": ["GET", "POST", "PUT", "DELETE", "PATCH", "CONNECT"],
+    "answer": ["A", "B", "C", "D", "E", "F"],
+    "explanation": "HTTP方法:GET(获取)、POST(创建)、PUT(更新)、DELETE(删除)、PATCH(部分更新)、HEAD(只取头)、OPTIONS(查询支持方法)、CONNECT(隧道连接)。"
+  },
+  {
+    "id": "net_024",
+    "category": "network",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "TCP滑动窗口的主要作用是?",
+    "options": ["加密数据", "流量控制", "数据压缩", "路由选择"],
+    "answer": "B",
+    "explanation": "滑动窗口实现流量控制,发送方根据接收方窗口大小控制发送速率,避免接收方缓冲区溢出。窗口大小动态调整。"
+  },
+  {
+    "id": "net_025",
+    "category": "network",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "TCP拥塞控制的四个阶段不包括?",
+    "options": ["慢启动", "拥塞避免", "快重传快恢复", "快速关闭"],
+    "answer": "D",
+    "explanation": "TCP拥塞控制:慢启动(cwnd指数增长)、拥塞避免(cwnd线性增长)、快重传(收到3个重复ACK)、快恢复(减半cwnd继续)。无快速关闭。"
+  },
+  {
+    "id": "net_026",
+    "category": "network",
+    "type": "judge",
+    "difficulty": "hard",
+    "content": "TCP的TIME_WAIT状态持续2MSL,是为了保证被动关闭方能收到最后的ACK。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "TIME_WAIT等待2MSL(最大段生存时间)确保:1)最后的ACK能到达对方;2)旧连接的重复数据包在网络中消失,不影响新连接。"
+  },
+  {
+    "id": "net_027",
+    "category": "network",
+    "type": "multi",
+    "difficulty": "hard",
+    "content": "HTTPS建立连接的过程包括?",
+    "options": ["TCP三次握手", "SSL/TLS握手", "证书验证", "密钥协商", "数据加密传输"],
+    "answer": ["A", "B", "C", "D", "E"],
+    "explanation": "HTTPS流程:先TCP三次握手,再SSL/TLS握手(验证证书、协商密钥),之后用协商的密钥加密传输数据。整个过程涉及证书链验证和密钥交换算法。"
+  },
+  {
+    "id": "net_028",
+    "category": "network",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "SSH协议默认端口是?",
+    "options": ["21", "22", "23", "25"],
+    "answer": "B",
+    "explanation": "SSH(Secure Shell)用于安全远程登录,默认端口22。21是FTP,23是Telnet,25是SMTP。SSH加密传输,比Telnet安全。"
+  },
+  {
+    "id": "net_029",
+    "category": "network",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "子网掩码255.255.255.0表示什么?",
+    "options": ["A类地址", "B类地址", "C类地址标准掩码", "D类地址"],
+    "answer": "C",
+    "explanation": "255.255.255.0(/24)是C类地址的标准子网掩码,前24位网络号,后8位主机号(最多254台主机)。A类/8,B类/16。"
+  },
+  {
+    "id": "net_030",
+    "category": "network",
+    "type": "judge",
+    "difficulty": "hard",
+    "content": "HTTP/3使用QUIC协议,基于UDP实现,相比TCP连接建立更快。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "HTTP/3使用QUIC(基于UDP),0-RTT或1-RTT建立连接,无需TCP三次握手+TLS握手。QUIC集成了TLS1.3,支持多路复用无队头阻塞,连接迁移(网络切换不断开)。"
+  },
+  {
+    "id": "os_016",
+    "category": "os",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "Linux中切换目录的命令是?",
+    "options": ["ls", "cd", "pwd", "mkdir"],
+    "answer": "B",
+    "explanation": "cd(change directory)切换目录。ls列出文件,pwd显示当前目录,mkdir创建目录。cd ~回到home,cd ..回到上级。"
+  },
+  {
+    "id": "os_017",
+    "category": "os",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "进程的三种基本状态不包括?",
+    "options": ["运行", "就绪", "阻塞", "终止"],
+    "answer": "D",
+    "explanation": "进程三种基本状态:运行(占用CPU)、就绪(等待CPU)、阻塞(等待资源/事件)。终止是进程结束后的状态,不是基本状态。"
+  },
+  {
+    "id": "os_018",
+    "category": "os",
+    "type": "judge",
+    "difficulty": "easy",
+    "content": "多进程和多线程都可以实现并发执行。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "多进程和多线程都能并发执行。多进程资源隔离更安全但开销大,多线程共享资源开销小但需同步。根据场景选择合适的并发方式。"
+  },
+  {
+    "id": "os_019",
+    "category": "os",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "Linux中查看文件内容的命令是?",
+    "options": ["ls", "cat", "cd", "pwd"],
+    "answer": "B",
+    "explanation": "cat查看文件全部内容。head查看前几行,tail查看后几行(常用于日志),more/less分页查看。ls列目录,cd切换目录,pwd显示当前目录。"
+  },
+  {
+    "id": "os_020",
+    "category": "os",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "进程调度算法中,轮转调度(RR)的时间片大小影响?",
+    "options": ["吞吐量", "响应时间", "公平性", "以上都有"],
+    "answer": "D",
+    "explanation": "时间片大小影响:太短频繁切换开销大(降低吞吐量),太长响应慢(交互差),适中可平衡。时间片固定大小保证了公平性。"
+  },
+  {
+    "id": "os_021",
+    "category": "os",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "内存管理中的分页和分段的主要区别是?",
+    "options": ["分页固定大小,分段不定", "分页不定,分段固定", "两者相同", "分页更灵活"],
+    "answer": "A",
+    "explanation": "分页:页大小固定(如4KB),便于管理。分段:段大小不定,按逻辑划分。分页解决碎片,分段便于共享和保护。现代系统结合两者(段页式)。"
+  },
+  {
+    "id": "os_022",
+    "category": "os",
+    "type": "judge",
+    "difficulty": "medium",
+    "content": "信号量可以用于实现进程同步和互斥。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "信号量可以用于:互斥(二进制信号量mutex,初值1)、同步(计数信号量,如生产者-消费者)。P操作申请,V操作释放。"
+  },
+  {
+    "id": "os_023",
+    "category": "os",
+    "type": "multi",
+    "difficulty": "medium",
+    "content": "以下哪些是Linux的文件类型?",
+    "options": ["普通文件", "目录文件", "链接文件", "设备文件", "管道文件", "Windows文件"],
+    "answer": ["A", "B", "C", "D", "E"],
+    "explanation": "Linux文件类型:普通文件(-)、目录(d)、软链接(l)、设备文件(块b/字符c)、管道(p)、套接字(s)。Windows文件不是Linux文件类型。"
+  },
+  {
+    "id": "os_024",
+    "category": "os",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "内存分配中的伙伴系统主要用于解决?",
+    "options": ["内部碎片", "外部碎片", "内存泄漏", "访问越界"],
+    "answer": "B",
+    "explanation": "伙伴系统通过将内存按2的幂次划分,分配时拆分,释放时合并相邻伙伴块,有效减少外部碎片。slab分配解决内部碎片(小对象缓存)。"
+  },
+  {
+    "id": "os_025",
+    "category": "os",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "操作系统中的微内核架构相比宏内核的优势是?",
+    "options": ["性能更高", "更稳定可扩展", "占用更少内存", "实现更简单"],
+    "answer": "B",
+    "explanation": "微内核只在内核保留最基本功能(调度、IPC),其他服务在用户态,模块独立更稳定,故障不影响整体,可扩展。但频繁IPC调用性能开销大。宏内核性能好但耦合度高。"
+  },
+  {
+    "id": "os_026",
+    "category": "os",
+    "type": "judge",
+    "difficulty": "hard",
+    "content": "Linux的Copy-on-Write机制在fork时立即复制父进程的内存。",
+    "options": ["正确", "错误"],
+    "answer": "B",
+    "explanation": "fork时不复制内存,父子进程共享物理页,标记为只读。任一方写入时触发页错误,才复制该页(写时复制)。这大大降低了fork的开销,exec后无需复制。"
+  },
+  {
+    "id": "os_027",
+    "category": "os",
+    "type": "multi",
+    "difficulty": "hard",
+    "content": "Linux的I/O模型包括?",
+    "options": ["阻塞I/O", "非阻塞I/O", "I/O多路复用", "信号驱动I/O", "异步I/O", "同步I/O"],
+    "answer": ["A", "B", "C", "D", "E"],
+    "explanation": "Linux I/O模型:阻塞(等待完成)、非阻塞(立即返回)、多路复用(select/poll/epoll监控多个)、信号驱动(SIGIO)、异步(aio完成通知)。同步I/O不是一种模型而是类别。"
+  },
+  {
+    "id": "os_028",
+    "category": "os",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "Linux中删除文件的命令是?",
+    "options": ["del", "rm", "delete", "remove"],
+    "answer": "B",
+    "explanation": "rm(remove)删除文件。rm -r删除目录,-f强制删除。del是Windows命令。删除前确认避免误删重要文件。"
+  },
+  {
+    "id": "os_029",
+    "category": "os",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "中断和异常的主要区别是?",
+    "options": ["中断来自外部,异常来自CPU内部", "中断来自内部,异常来自外部", "两者相同", "中断更紧急"],
+    "answer": "A",
+    "explanation": "中断(interrupt)来自外部设备(I/O完成、时钟)。异常(exception)来自CPU内部执行(除零、缺页、非法指令)。两者处理机制类似但来源不同。"
+  },
+  {
+    "id": "os_030",
+    "category": "os",
+    "type": "judge",
+    "difficulty": "hard",
+    "content": "零拷贝技术(如sendfile)可以减少数据在内核和用户空间之间的拷贝次数。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "传统read/write需要4次拷贝:磁盘→内核→用户→内核→网卡。零拷贝sendfile直接在内核从文件缓冲区到网卡缓冲区,只有2次拷贝,大幅提高性能。"
+  },
+  {
+    "id": "db_016",
+    "category": "database",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "SQL中用于排序的关键字是?",
+    "options": ["GROUP BY", "ORDER BY", "SORT BY", "HAVING"],
+    "answer": "B",
+    "explanation": "ORDER BY用于排序,ASC升序(默认),DESC降序。GROUP BY分组,SORT BY是Hive特有,HAVING组级过滤。可多字段排序:ORDER BY a ASC, b DESC。"
+  },
+  {
+    "id": "db_017",
+    "category": "database",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "主键(PRIMARY KEY)的特点是?",
+    "options": ["可以为空", "可以重复", "唯一且不为空", "可以多个"],
+    "answer": "C",
+    "explanation": "主键必须唯一且不为空(NULL),用于唯一标识每条记录。一个表只能有一个主键,但可以是复合主键(多列组合)。"
+  },
+  {
+    "id": "db_018",
+    "category": "database",
+    "type": "judge",
+    "difficulty": "easy",
+    "content": "外键用于建立表之间的关联关系。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "外键(FOREIGN KEY)引用另一表的主键,建立表间关联,保证参照完整性。如订单表的user_id外键关联用户表的id。"
+  },
+  {
+    "id": "db_019",
+    "category": "database",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "数据库视图(VIEW)的主要作用是?",
+    "options": ["存储数据", "简化复杂查询", "提高性能", "备份数据"],
+    "answer": "B",
+    "explanation": "视图是虚拟表,不存储数据,存储查询定义。作用:简化复杂查询、隐藏敏感字段、提供统一接口。某些简单视图可更新,复杂视图不可。"
+  },
+  {
+    "id": "db_020",
+    "category": "database",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "SQL注入攻击可以通过什么方式预防?",
+    "options": ["过滤特殊字符", "参数化查询", "禁用SQL", "加密数据"],
+    "answer": "B",
+    "explanation": "参数化查询(预编译语句)是预防SQL注入的最佳方式,参数和SQL分离,不会被当作SQL执行。过滤字符容易遗漏,不是可靠方案。"
+  },
+  {
+    "id": "db_021",
+    "category": "database",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "数据库的乐观锁和悲观锁的主要区别是?",
+    "options": ["乐观锁加锁,悲观锁不加锁", "乐观锁不加锁,悲观锁加锁", "两者相同", "乐观锁用于读"],
+    "answer": "B",
+    "explanation": "悲观锁:操作前加锁(如select for update),防止并发冲突。乐观锁:不加锁,提交时检查版本号/时间戳判断是否冲突。乐观适合读多写少,悲观适合写多。"
+  },
+  {
+    "id": "db_022",
+    "category": "database",
+    "type": "judge",
+    "difficulty": "medium",
+    "content": "数据库触发器(TRIGGER)可以用于实现复杂的业务规则。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "触发器在特定事件(INSERT/UPDATE/DELETE)时自动执行,可实现复杂约束、审计日志、级联更新等。但滥用会导致难以调试和维护,应谨慎使用。"
+  },
+  {
+    "id": "db_023",
+    "category": "database",
+    "type": "multi",
+    "difficulty": "medium",
+    "content": "以下哪些是NoSQL数据库?",
+    "options": ["Redis", "MongoDB", "MySQL", "Elasticsearch", "Oracle", "Cassandra"],
+    "answer": ["A", "B", "D", "F"],
+    "explanation": "NoSQL数据库:Redis(键值)、MongoDB(文档)、Elasticsearch(搜索/文档)、Cassandra(列族)。MySQL和Oracle是关系型数据库(RDBMS)。"
+  },
+  {
+    "id": "db_024",
+    "category": "database",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "数据库的主从复制主要用于?",
+    "options": ["数据备份", "读写分离", "数据加密", "查询优化"],
+    "answer": "B",
+    "explanation": "主从复制:主库写入,从库同步。主要用途:读写分离(主写从读提高性能)、数据备份(从库备份不影响主库)、高可用(主库故障切换到从库)。"
+  },
+  {
+    "id": "db_025",
+    "category": "database",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "MongoDB的聚合框架使用什么管道操作?",
+    "options": ["SQL语句", "聚合管道", "MapReduce", "以上都可以"],
+    "answer": "D",
+    "explanation": "MongoDB聚合:聚合管道($match/$group/$sort等)推荐使用、MapReduce(大数据处理,已弃用)、聚合命令。管道灵活高效,是主流方式。"
+  },
+  {
+    "id": "db_026",
+    "category": "database",
+    "type": "judge",
+    "difficulty": "hard",
+    "content": "Redis的持久化机制RDB和AOF可以同时开启。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "Redis可以同时开启RDB(定期快照)和AOF(追加日志)。重启时优先用AOF恢复(数据更完整)。RDB适合备份,AOF适合实时持久化,两者配合提供最佳保障。"
+  },
+  {
+    "id": "db_027",
+    "category": "database",
+    "type": "multi",
+    "difficulty": "hard",
+    "content": "Redis的数据结构包括?",
+    "options": ["String", "Hash", "List", "Set", "Sorted Set", "Bitmap"],
+    "answer": ["A", "B", "C", "D", "E", "F"],
+    "explanation": "Redis基础五种:String字符串、Hash哈希、List列表、Set集合、Sorted Set有序集合。高级:Bitmap位图、HyperLogLog计数、Geo地理、Stream流等。"
+  },
+  {
+    "id": "db_028",
+    "category": "database",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "SQL中LIKE用于什么操作?",
+    "options": ["排序", "模糊匹配", "聚合", "分组"],
+    "answer": "B",
+    "explanation": "LIKE用于模糊匹配,%匹配任意多个字符,_匹配单个字符。如LIKE '%abc%'匹配包含abc的字符串。性能不如精确匹配,尽量避免前缀模糊('%abc')。"
+  },
+  {
+    "id": "db_029",
+    "category": "database",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "数据库的存储过程(Stored Procedure)有什么优点?",
+    "options": ["减少网络传输", "提高安全性", "代码复用", "以上都有"],
+    "answer": "D",
+    "explanation": "存储过程优点:减少网络传输(一次调用执行多条SQL)、提高安全性(封装权限)、代码复用(一次编写多次调用)、预编译性能好。缺点:调试难、移植性差。"
+  },
+  {
+    "id": "db_030",
+    "category": "database",
+    "type": "judge",
+    "difficulty": "hard",
+    "content": "Elasticsearch的倒排索引使其非常适合全文搜索。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "倒排索引将词映射到包含该词的文档列表,搜索时直接找到匹配文档,效率极高。正排索引是文档到词的映射,不适合搜索。搜索引擎核心就是倒排索引。"
+  },
+  {
+    "id": "fe_016",
+    "category": "frontend",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "CSS中设置字体大小的属性是?",
+    "options": ["font-family", "font-size", "font-weight", "font-style"],
+    "answer": "B",
+    "explanation": "font-size设置字体大小(如16px,1rem)。font-family字体类型,font-weight粗细,font-style样式(normal/italic/oblique)。"
+  },
+  {
+    "id": "fe_017",
+    "category": "frontend",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "JavaScript中获取DOM元素的方法不包括?",
+    "options": ["getElementById", "querySelector", "getElementsByName", "getDomElement"],
+    "answer": "D",
+    "explanation": "获取DOM:getElementById(id)、querySelector(选择器)、getElementsByClassName/Name/TagName(集合)。getDomElement不存在。querySelectorAll获取所有匹配元素。"
+  },
+  {
+    "id": "fe_018",
+    "category": "frontend",
+    "type": "judge",
+    "difficulty": "easy",
+    "content": "CSS的box-sizing:border-box表示width包含padding和border。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "border-box:width包含content+padding+border,更直观易计算。content-box(默认):width只包含content,实际宽度=width+padding+border,容易溢出。"
+  },
+  {
+    "id": "fe_019",
+    "category": "frontend",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "Vue的双向绑定原理是?",
+    "options": ["脏检查", "数据劫持+发布订阅", "手动绑定", "事件监听"],
+    "answer": "B",
+    "explanation": "Vue2使用Object.defineProperty劫持数据属性+发布订阅模式。Vue3使用Proxy更强大。数据变化触发视图更新,视图变化(如input)更新数据。Angular使用脏检查。"
+  },
+  {
+    "id": "fe_020",
+    "category": "frontend",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "React的Fiber架构主要解决什么问题?",
+    "options": ["渲染速度", "任务调度", "状态管理", "路由导航"],
+    "answer": "B",
+    "explanation": "Fiber将渲染任务拆分为小单元,可暂停/恢复/优先级调度,避免长时间阻塞主线程,使高优先级任务(如动画/输入)能及时响应。实现了增量渲染。"
+  },
+  {
+    "id": "fe_021",
+    "category": "frontend",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "前端路由的实现原理不包括?",
+    "options": ["hash模式", "history模式", "storage模式", "内存路由"],
+    "answer": "C",
+    "explanation": "前端路由:hash模式(URL#变化,hashchange事件)、history模式(pushState/popstate,需服务器配置)、内存路由(React Native等无URL环境)。storage不是路由模式。"
+  },
+  {
+    "id": "fe_022",
+    "category": "frontend",
+    "type": "judge",
+    "difficulty": "medium",
+    "content": "CSS的z-index只对设置了position(relative/absolute/fixed)的元素有效。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "z-index定义层叠顺序,但只对定位元素(position非static)有效。static元素按文档顺序层叠。另外z-index还受stacking context影响,父元素z-index低则子元素无法超出。"
+  },
+  {
+    "id": "fe_023",
+    "category": "frontend",
+    "type": "multi",
+    "difficulty": "medium",
+    "content": "浏览器渲染过程包括哪些步骤?",
+    "options": ["解析HTML构建DOM", "解析CSS构建CSSOM", "合并生成渲染树", "布局计算", "绘制页面", "执行JavaScript"],
+    "answer": ["A", "B", "C", "D", "E"],
+    "explanation": "渲染流程:解析HTML→DOM树、解析CSS→CSSOM树、合并→渲染树(Render Tree)、布局(Layout/Reflow)、绘制(Paint)。JavaScript可能阻塞解析或触发重绘重排。"
+  },
+  {
+    "id": "fe_024",
+    "category": "frontend",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "前端防止XSS攻击的主要方法是?",
+    "options": ["过滤HTML标签", "转义用户输入", "禁用JavaScript", "使用HTTPS"],
+    "answer": "B",
+    "explanation": "XSS预防:对用户输入输出转义(escape)、使用安全的渲染方法(textContent而非innerHTML)、CSP(Content-Security-Policy)限制脚本来源。过滤标签可能遗漏,转义更可靠。"
+  },
+  {
+    "id": "fe_025",
+    "category": "frontend",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "Webpack的Tree Shaking作用是?",
+    "options": ["压缩代码", "移除未使用的代码", "合并文件", "编译ES6"],
+    "answer": "B",
+    "explanation": "Tree Shaking基于ES6模块静态分析,移除未引用的导出代码(dead code elimination),减少打包体积。需ES6模块(import/export),CommonJS不支持。配合UglifyJS压缩。"
+  },
+  {
+    "id": "fe_026",
+    "category": "frontend",
+    "type": "judge",
+    "difficulty": "hard",
+    "content": "浏览器的重排(Reflow)比重绘(Repaint)开销更大。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "重排需要重新计算布局(几何属性变化),重绘只需更新外观(颜色/背景等)。重排一定触发重绘,重绘不一定触发重排。减少重排:批量修改样式、脱离文档流操作、使用transform代替top/left。"
+  },
+  {
+    "id": "fe_027",
+    "category": "frontend",
+    "type": "multi",
+    "difficulty": "hard",
+    "content": "前端模块化规范包括?",
+    "options": ["CommonJS", "ES6 Modules", "AMD", "CMD", "UMD", "SystemJS"],
+    "answer": ["A", "B", "C", "D", "E", "F"],
+    "explanation": "模块规范:CommonJS(Node.js同步加载)、ES6 Modules(ESM标准静态导入)、AMD(异步RequireJS)、CMD(SeaJS)、UMD(兼容多种)、SystemJS(动态加载)。ESM是现代标准。"
+  },
+  {
+    "id": "fe_028",
+    "category": "frontend",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "HTML中用于定义元数据的标签是?",
+    "options": ["<meta>", "<head>", "<link>", "<title>"],
+    "answer": "A",
+    "explanation": "<meta>定义元数据如charset、viewport、description等。<head>是容器,<link>引入资源,<title>标题。meta对SEO和移动适配很重要。"
+  },
+  {
+    "id": "fe_029",
+    "category": "frontend",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "CSS Grid布局和Flexbox的主要区别是?",
+    "options": ["Grid一维,Flex二维", "Grid二维,Flex一维", "两者相同", "Grid更简单"],
+    "answer": "B",
+    "explanation": "Flexbox是一维布局(行或列),适合组件内部排列。Grid是二维布局(行+列),适合整体页面布局。两者可以配合使用,Grid定整体结构,Flex定内部排列。"
+  },
+  {
+    "id": "fe_030",
+    "category": "frontend",
+    "type": "judge",
+    "difficulty": "hard",
+    "content": "WebSocket在建立连接时使用HTTP协议,之后切换为WebSocket协议。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "WebSocket通过HTTP Upgrade握手建立连接:客户端发送Upgrade: websocket请求,服务器返回101 Switching Protocols,之后使用WebSocket二进制帧协议通信。握手阶段是HTTP。"
+  },
+  {
+    "id": "be_016",
+    "category": "backend",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "HTTP状态码201表示什么?",
+    "options": ["请求成功", "创建成功", "重定向", "客户端错误"],
+    "answer": "B",
+    "explanation": "201 Created表示资源创建成功,通常POST请求返回。200通用成功,204成功无内容,301永久重定向,400客户端错误。"
+  },
+  {
+    "id": "be_017",
+    "category": "backend",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "API网关的主要作用不包括?",
+    "options": ["路由转发", "负载均衡", "认证授权", "数据存储"],
+    "answer": "D",
+    "explanation": "API网关:路由转发、负载均衡、认证授权、限流熔断、日志监控、协议转换等。数据存储不是网关功能,由后端服务或数据库处理。"
+  },
+  {
+    "id": "be_018",
+    "category": "backend",
+    "type": "judge",
+    "difficulty": "easy",
+    "content": "RESTful API应该使用名词表示资源,而不是动词表示操作。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "RESTful规范:URL用名词表示资源(/users,/orders),HTTP方法表示操作(GET读,POST创建,PUT更新,DELETE删除)。避免/getUsers,/createOrder等动词URL。"
+  },
+  {
+    "id": "be_019",
+    "category": "backend",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "微服务的服务发现机制不包括?",
+    "options": ["客户端发现", "服务端发现", "DNS发现", "硬编码地址"],
+    "answer": "D",
+    "explanation": "服务发现:客户端发现(客户端查询注册中心)、服务端发现(负载均衡器查询)、DNS发现。硬编码地址无法适应动态变化,不是服务发现机制。"
+  },
+  {
+    "id": "be_020",
+    "category": "backend",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "配置中心(如Apollo/Nacos)主要解决什么问题?",
+    "options": ["代码管理", "配置集中管理和动态更新", "服务发现", "负载均衡"],
+    "answer": "B",
+    "explanation": "配置中心集中管理各服务配置,支持动态更新无需重启、版本管理、灰度发布、环境隔离。解决配置分散、修改不便、无法实时生效的问题。"
+  },
+  {
+    "id": "be_021",
+    "category": "backend",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "分布式系统的BASE理论是指?",
+    "options": ["强一致性", "基本可用、软状态、最终一致性", "完全可用", "立即一致"],
+    "answer": "B",
+    "explanation": "BASE:Basically Available(基本可用)、Soft state(软状态,允许中间状态)、Eventually consistent(最终一致性)。是CAP中AP的延伸,适合高并发场景牺牲强一致性换取可用性。"
+  },
+  {
+    "id": "be_022",
+    "category": "backend",
+    "type": "judge",
+    "difficulty": "medium",
+    "content": "RPC框架(如Dubbo/gRPC)比RESTful API性能更高。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "RPC使用二进制协议(如Protobuf)和长连接,序列化更高效,网络开销更小。RESTful用HTTP+JSON文本协议,开销更大但更通用跨平台。内部服务调用RPC更高效。"
+  },
+  {
+    "id": "be_023",
+    "category": "backend",
+    "type": "multi",
+    "difficulty": "medium",
+    "content": "分布式链路追踪系统(如SkyWalking/Zipkin)的作用包括?",
+    "options": ["请求链路可视化", "性能分析", "故障定位", "服务依赖分析", "代码编译", "数据加密"],
+    "answer": ["A", "B", "C", "D"],
+    "explanation": "链路追踪:可视化请求经过的服务链路、分析各节点性能耗时、快速定位故障节点、分析服务依赖关系。不涉及代码编译和数据加密。"
+  },
+  {
+    "id": "be_024",
+    "category": "backend",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "分布式事务的Saga模式相比2PC的优势是?",
+    "options": ["强一致性", "性能更高无阻塞", "实现更简单", "不需要补偿"],
+    "answer": "B",
+    "explanation": "Saga将事务拆分为多个步骤,每步有补偿操作。某步失败执行前面步骤的补偿。相比2PC不阻塞等待,性能更高。但只有最终一致性,需设计补偿逻辑,实现复杂。"
+  },
+  {
+    "id": "be_025",
+    "category": "backend",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "服务网格(Service Mesh,如Istio)主要解决的问题?",
+    "options": ["数据存储", "服务间通信治理", "前端开发", "代码编译"],
+    "answer": "B",
+    "explanation": "Service Mesh通过Sidecar代理处理服务间通信:负载均衡、熔断限流、链路追踪、认证加密、流量管理等。将网络功能下沉到基础设施层,业务代码无需关注。"
+  },
+  {
+    "id": "be_026",
+    "category": "backend",
+    "type": "judge",
+    "difficulty": "hard",
+    "content": "限流算法中的令牌桶和漏桶都能应对突发流量。",
+    "options": ["正确", "错误"],
+    "answer": "B",
+    "explanation": "漏桶以恒定速率输出请求,无法应对突发(突发请求排队或丢弃)。令牌桶允许积累令牌,有令牌即可立即处理,能应对一定突发。令牌桶更灵活,漏桶更平滑。"
+  },
+  {
+    "id": "be_027",
+    "category": "backend",
+    "type": "multi",
+    "difficulty": "hard",
+    "content": "实现高可用系统的策略包括?",
+    "options": ["冗余部署", "故障检测", "自动故障转移", "负载均衡", "数据备份", "单点架构"],
+    "answer": ["A", "B", "C", "D", "E"],
+    "explanation": "高可用策略:冗余部署(主备/多活)、故障检测(心跳/监控)、自动故障转移(主故障切换到备)、负载均衡(分散压力)、数据备份(灾难恢复)。单点架构不是高可用。"
+  },
+  {
+    "id": "be_028",
+    "category": "backend",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "HTTP请求的常见认证方式不包括?",
+    "options": ["Basic Auth", "Bearer Token", "OAuth", "Cookie认证"],
+    "answer": "D",
+    "explanation": "认证方式:Basic Auth(用户密码)、Bearer Token(JWT等)、OAuth(授权框架)、API Key。Cookie本身是存储机制,Cookie认证实际是Session认证,存储SessionID在Cookie中。"
+  },
+  {
+    "id": "be_029",
+    "category": "backend",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "熔断器模式(如Hystrix)的主要作用是?",
+    "options": ["提高性能", "防止故障蔓延", "数据加密", "负载均衡"],
+    "answer": "B",
+    "explanation": "熔断器防止故障蔓延:当下游服务故障率过高时熔断(快速失败不调用),避免级联故障导致整个系统崩溃。半开状态探测恢复后自动关闭熔断。"
+  },
+  {
+    "id": "be_030",
+    "category": "backend",
+    "type": "judge",
+    "difficulty": "hard",
+    "content": "一致性哈希算法解决了传统哈希在节点增减时大量数据迁移的问题。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "一致性哈希将节点和数据映射到哈希环上,节点增减只影响相邻节点的数据,平均迁移量为K/N(K数据量,N节点数)。传统哈希mod N节点变化时几乎所有数据都要迁移。"
+  },
+  {
+    "id": "lang_016",
+    "category": "language",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "Python中用于循环的关键字是?",
+    "options": ["for和while", "loop和iterate", "foreach和when", "repeat和until"],
+    "answer": "A",
+    "explanation": "Python循环:for遍历序列(列表/字符串/字典等),while条件循环。for...in语法,while加条件表达式。没有loop/iterate/foreach等其他关键字。"
+  },
+  {
+    "id": "lang_017",
+    "category": "language",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "Java中用于定义类的关键字是?",
+    "options": ["class", "struct", "type", "object"],
+    "answer": "A",
+    "explanation": "Java用class关键字定义类。struct是C/C++的结构体,type是Go的类型别名,object是Scala的对象。Java类定义:class ClassName { ... }"
+  },
+  {
+    "id": "lang_018",
+    "category": "language",
+    "type": "judge",
+    "difficulty": "easy",
+    "content": "Go语言的切片(slice)是动态数组,可以动态扩容。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "Go切片是基于数组的动态视图,长度可变,append追加元素超过容量时自动扩容(通常翻倍)。切片有len(长度)和cap(容量)两个属性。"
+  },
+  {
+    "id": "lang_019",
+    "category": "language",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "Python的生成器和列表的主要区别是?",
+    "options": ["生成器更占内存", "生成器惰性计算节省内存", "列表更快", "生成器不能遍历"],
+    "answer": "B",
+    "explanation": "生成器使用yield返回,惰性计算一个元素一个元素产生,不存储全部结果,节省内存。列表一次性生成所有元素存储在内存中。生成器适合大数据流处理。"
+  },
+  {
+    "id": "lang_020",
+    "category": "language",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "Java的异常处理结构是?",
+    "options": ["try-catch-else", "try-catch-finally", "if-else-throw", "catch-throw-done"],
+    "answer": "B",
+    "explanation": "Java异常处理:try-catch-finally,try包裹可能抛异常代码,catch捕获处理异常,finally无论是否异常都执行(常用于清理资源)。没有else块。"
+  },
+  {
+    "id": "lang_021",
+    "category": "language",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "C++的智能指针不包括?",
+    "options": ["unique_ptr", "shared_ptr", "weak_ptr", "auto_ptr"],
+    "answer": "D",
+    "explanation": "现代C++智能指针:unique_ptr(独占所有权)、shared_ptr(共享引用计数)、weak_ptr(弱引用不增加计数)。auto_ptr是C++11前的已废弃智能指针,有严重缺陷,不应使用。"
+  },
+  {
+    "id": "lang_022",
+    "category": "language",
+    "type": "judge",
+    "difficulty": "medium",
+    "content": "Python的深拷贝和浅拷贝的区别是深拷贝递归复制所有嵌套对象。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "浅拷贝只复制顶层对象,嵌套对象仍是引用。深拷贝递归复制所有层,完全独立副本。copy.copy()浅拷贝,copy.deepcopy()深拷贝。修改嵌套对象时浅拷贝会影响原对象。"
+  },
+  {
+    "id": "lang_023",
+    "category": "language",
+    "type": "multi",
+    "difficulty": "medium",
+    "content": "Java的集合框架包括?",
+    "options": ["List", "Set", "Map", "Queue", "Stack", "Tree"],
+    "answer": ["A", "B", "C", "D", "E"],
+    "explanation": "Java集合:List(ArrayList/LinkedList有序可重复)、Set(HashSet/TreeSet无序不重复)、Map(HashMap键值对)、Queue(队列)、Stack(栈,已废弃推荐Deque)。Tree不是集合类型。"
+  },
+  {
+    "id": "lang_024",
+    "category": "language",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "Python的多重继承MRO(方法解析顺序)使用什么算法?",
+    "options": ["深度优先", "广度优先", "C3线性化", "随机顺序"],
+    "answer": "C",
+    "explanation": "Python MRO使用C3线性化算法(可通过类.__mro__查看),保证子类在父类前、多个父类按定义顺序、单调性(每个类MRO一致)。避免了深度优先的重复和广度优先的不一致。"
+  },
+  {
+    "id": "lang_025",
+    "category": "language",
+    "type": "single",
+    "difficulty": "hard",
+    "content": "Go语言的defer语句执行顺序是?",
+    "options": ["先声明先执行", "后声明先执行(LIFO)", "随机执行", "同步执行"],
+    "answer": "B",
+    "explanation": "defer按LIFO(后进先出)顺序执行,后defer的先执行。类似栈。常用于资源清理(关闭文件、解锁),函数返回前执行多个defer。"
+  },
+  {
+    "id": "lang_026",
+    "category": "language",
+    "type": "judge",
+    "difficulty": "hard",
+    "content": "Java的String是不可变的,每次修改都创建新对象。",
+    "options": ["正确", "错误"],
+    "answer": "A",
+    "explanation": "String不可变(final类,char[]被final修饰),修改实际创建新String对象。频繁修改用StringBuilder/StringBuffer(可变字符序列)。不可变带来线程安全、字符串池优化、安全等优点。"
+  },
+  {
+    "id": "lang_027",
+    "category": "language",
+    "type": "multi",
+    "difficulty": "hard",
+    "content": "Go语言的并发原语包括?",
+    "options": ["goroutine", "channel", "select", "mutex", "waitgroup", "thread"],
+    "answer": ["A", "B", "C", "D", "E"],
+    "explanation": "Go并发:goroutine(轻量线程)、channel(通信)、select(多channel复用)、mutex(互斥锁)、WaitGroup(等待组)。thread不是Go概念,Go用goroutine而非操作系统线程。"
+  },
+  {
+    "id": "lang_028",
+    "category": "language",
+    "type": "single",
+    "difficulty": "easy",
+    "content": "Python中用于异常处理的关键字是?",
+    "options": ["try-catch", "try-except", "throw-catch", "error-handle"],
+    "answer": "B",
+    "explanation": "Python异常处理:try-except-finally-else。try包裹可能异常代码,except捕获异常,finally必执行,else无异常时执行。raise抛出异常。不同于Java的try-catch。"
+  },
+  {
+    "id": "lang_029",
+    "category": "language",
+    "type": "single",
+    "difficulty": "medium",
+    "content": "C++中虚函数的作用是实现?",
+    "options": ["代码优化", "运行时多态", "编译时多态", "内存管理"],
+    "answer": "B",
+    "explanation": "虚函数(virtual)实现运行时多态(动态绑定),通过虚函数表(vtable)在运行时根据实际对象类型调用对应函数。非虚函数编译时绑定(静态绑定)。纯虚函数(=0)定义抽象类。"
+  },
+  {
+    "id": "lang_030",
+    "category": "language",
+    "type": "judge",
+    "difficulty": "hard",
+    "content": "Rust的所有权系统在编译时就能防止内存泄漏。",
+    "options": ["正确", "错误"],
+    "answer": "B",
+    "explanation": "所有权防止:双重释放、使用已释放内存、悬垂指针等问题。但内存泄漏(Rc引用循环、忘记释放资源等)无法完全防止。Rust仍有std::mem::forget等可导致泄漏。所有权保证内存安全,不是内存泄漏。"
+  }
+]

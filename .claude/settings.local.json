@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p ~/.traycer/yolo_artifacts)",
+      "Bash(echo '{}')",
+      "Bash(python -c \"import fastapi; print\\('Backend imports OK'\\)\")",
+      "Bash(pip install *)",
+      "Bash(npm install *)",
+      "Bash(/Users/rain/Desktop/python_work/coding-test/backend/venv/bin/python *)",
+      "Bash(lsof -ti:8000)",
+      "Bash(xargs kill *)",
+      "Bash(pkill -f uvicorn)",
+      "Bash(pkill -f \"python.*main\")",
+      "Bash(./venv/bin/python -m uvicorn main:app --reload --port 8000)",
+      "Bash(curl -s http://127.0.0.1:8000/api/leaderboard?type=total)",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(curl -s http://127.0.0.1:8000/docs)",
+      "Bash(curl *)",
+      "Bash(npm run *)",
+      "Bash(npx vite *)",
+      "Bash(./venv/bin/pip install *)",
+      "Bash(./venv/bin/pytest tests/test_api.py -v --tb=short)",
+      "Bash(/Users/rain/Desktop/python_work/coding-test/backend/venv/bin/pip install *)",
+      "Bash(/Users/rain/Desktop/python_work/coding-test/backend/venv/bin/pytest tests/test_api.py -v --tb=short)",
+      "Bash(/Users/rain/Desktop/python_work/coding-test/backend/venv/bin/pytest /Users/rain/Desktop/python_work/coding-test/backend/tests/test_api.py -v --tb=short)"
+    ]
+  }
+}
